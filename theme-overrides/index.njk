@@ -1,0 +1,36 @@
+{% extends '_layout.njk' %}
+{% block title %}{{ title }} · 嵌入式、芯片与工程笔记{% endblock %}
+{% block class %}reading-home{% endblock %}
+{% block content %}
+  <section class="reading-hero" id="reading-content" tabindex="-1">
+    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> A WORKING NOTEBOOK</p>
+    <h1>把问题想清楚，<br><span>把过程记下来。</span></h1>
+    <p class="hero-intro">关于嵌入式软件、芯片与工具的实践笔记。<br>留下走过的弯路，也留下可以复用的方法。</p>
+    <div class="hero-links"><a href="#latest">开始阅读 <span aria-hidden="true">↓</span></a><a href="{{ url_for('/atom.xml') }}">订阅 RSS <span aria-hidden="true">↗</span></a></div>
+    <span class="hero-mark" aria-hidden="true">{<span>…</span>}</span>
+  </section>
+  <div class="reading-home-grid">
+    <section id="latest" class="reading-list" aria-labelledby="latest-title">
+      <div class="section-heading"><h2 id="latest-title">最近的笔记</h2><span>边做，边记录</span></div>
+      {% for post in page.posts.toArray() %}
+        {% if post.homepage !== false %}
+          <article class="note-row">
+            <div class="note-meta"><time datetime="{{ date_xml(post.date) }}">{{ date(post.date, 'YYYY.MM.DD') }}</time><span aria-hidden="true">/</span>{% for category in post.categories.toArray() %}<a href="{{ url_for(category.path) }}">{{ category.name }}</a>{% endfor %}<span class="note-time">{{ reading_minutes(post) }} 分钟</span></div>
+            <h3><a href="{{ url_for(post.path) }}">{{ post.title }}<span class="row-arrow" aria-hidden="true">↗</span></a></h3>
+            <p>{{ post.description }}</p>
+            <div class="note-tags">{% for tag in post.tags.toArray().slice(0, 4) %}<a href="{{ url_for(tag.path) }}">{{ tag.name }}</a>{% endfor %}</div>
+          </article>
+        {% endif %}
+      {% endfor %}
+      {% include '_partials/pagination.njk' %}
+      <a class="all-notes-link" href="{{ url_for('/archives/') }}">查看全部文章 <span aria-hidden="true">→</span></a>
+    </section>
+    <aside class="topic-panel" aria-labelledby="topic-title">
+      <div class="section-heading"><h2 id="topic-title">沿着专题探索</h2></div>
+      {% set topics = [{name: '嵌入式软件', detail: '从裸机调度到芯片软件', no: '01'}, {name: '量产测试', detail: '从设计走向可交付的芯片', no: '02'}, {name: 'Linux 与工具链', detail: '环境、编译与调试现场', no: '03'}, {name: '数字花园', detail: '写作、记录与知识整理', no: '04'}] %}
+      {% for topic in topics %}<a class="topic-link" href="{{ url_for(reading_topic_path(topic.name)) }}"><span class="topic-no">{{ topic.no }}</span><span><strong>{{ topic.name }}</strong><small>{{ topic.detail }}</small></span><span aria-hidden="true">↗</span></a>{% endfor %}
+      <div class="notebook-note"><span class="eyebrow">STAY SIMPLE & STAY NAIVE</span><p>实践是理解的开始。<br>笔记是下一次出发的路标。</p><a href="{{ url_for('/about/') }}">关于这个笔记本 →</a></div>
+    </aside>
+  </div>
+{% endblock %}
+{% block sidebar %}{% endblock %}

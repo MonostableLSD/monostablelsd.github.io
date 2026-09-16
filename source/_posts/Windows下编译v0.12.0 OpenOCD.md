@@ -1,5 +1,6 @@
 ---
 title: Windows下编译v0.12.0 OpenOCD
+description: 记录 Windows 下用 MSYS2 编译 OpenOCD 0.12.0 的环境准备、依赖安装与常见问题。
 categories:
   - Linux 与工具链
 tags:

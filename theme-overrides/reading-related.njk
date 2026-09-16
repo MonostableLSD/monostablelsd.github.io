@@ -1,0 +1,4 @@
+{% if page.layout === 'post' %}
+{% set related = reading_related(page) %}
+{% if related.length %}<section class="reading-related"><h2>继续阅读</h2>{% for item in related %}<a href="{{ url_for(item.path) }}">{{ item.title }} <span aria-hidden="true">→</span></a>{% endfor %}</section>{% endif %}
+{% endif %}

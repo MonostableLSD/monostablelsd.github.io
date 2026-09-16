@@ -19,13 +19,14 @@ minify: true
 # Define custom file paths.
 # Create your custom files in site directory `source/_data` and uncomment needed files below.
 custom_file_path:
-  #head: source/_data/head.njk
-  #header: source/_data/header.njk
+  head: theme-overrides/reading-head.njk
+  header: theme-overrides/header.njk
   #sidebar: source/_data/sidebar.njk
   #postMeta: source/_data/post-meta.njk
-  #postBodyEnd: source/_data/post-body-end.njk
+  postBodyStart: theme-overrides/reading-toc.njk
+  postBodyEnd: theme-overrides/reading-related.njk
   #footer: source/_data/footer.njk
-  #bodyEnd: source/_data/body-end.njk
+  bodyEnd: theme-overrides/reading-body.njk
   #variable: source/_data/variables.styl
   #mixin: source/_data/mixins.styl
   style: source/_data/styles.styl
@@ -50,9 +51,9 @@ darkmode: true
 # ---------------------------------------------------------------
 
 favicon:
-  small: /images/net-logo.png #favicon-16x16-next.png
-  medium: /images/net-logo.png #favicon-32x32-next.png
-  apple_touch_icon: /images/net-logo.png #apple-touch-icon-next.png
+  small: /images/note-mark.svg
+  medium: /images/note-mark.svg
+  apple_touch_icon: /images/hexo-avatar.png
   safari_pinned_tab: /images/logo.svg
   # small: /images/favicon-16x16-next.png
   # medium: /images/favicon-32x32-next.png
@@ -97,8 +98,8 @@ menu:
 
 # Enable / Disable menu icons / item badges.
 menu_settings:
-  icons: true
-  badges: true
+  icons: false
+  badges: false
 
 
 # ---------------------------------------------------------------
@@ -184,9 +185,9 @@ toc:
   # Automatically add list number to toc.
   number: true
   # If true, all words will placed on next lines if header width longer then sidebar width.
-  wrap: false
+  wrap: true
   # If true, all level of TOC in a post will be displayed, rather than the activated part of it.
-  expand_all: false
+  expand_all: true
   # Maximum heading depth of generated toc.
   max_depth: 6
 
@@ -348,16 +349,16 @@ preconnect: false
 # Set the text alignment in posts / pages.
 text_align:
   # Available values: start | end | left | right | center | justify | justify-all | match-parent
-  desktop: justify
-  mobile: justify
+  desktop: start
+  mobile: start
 
 # Reduce padding / margin indents on devices with narrow width.
 mobile_layout_economy: false
 
 # Browser header panel color.
 theme_color:
-  light: "#222"
-  dark: "#222"
+  light: "#fafbf9"
+  dark: "#151a21"
 
 # Override browsers' default behavior.
 body_scrollbar:
@@ -401,7 +402,7 @@ reading_progress:
 
 # Bookmark Support
 bookmark:
-  enable: true
+  enable: false
   # Customize the color of the bookmark.
   color: "#222"
   # If auto, save the reading progress when closing the page or clicking the bookmark-icon.
@@ -841,7 +842,7 @@ mermaid:
 # Use Animate.css to animate everything.
 # For more information: https://animate.style
 motion:
-  enable: true
+  enable: false
   async: false
   transition:
     # All available transition variants: https://theme-next.js.org/animate/

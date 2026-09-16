@@ -1,0 +1,5 @@
+{% if page.layout === 'post' %}
+<a id="reading-content" class="article-return" href="{{ url_for('/') }}">← 所有笔记</a>
+{% set mobile_toc = toc(page.content, {list_number: false, max_depth: 3}) %}
+{% if mobile_toc %}<details class="mobile-toc"><summary>本文目录</summary><nav aria-label="本文目录">{{ mobile_toc }}</nav></details>{% endif %}
+{% endif %}

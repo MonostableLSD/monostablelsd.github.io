@@ -6,9 +6,14 @@
     "tags/"
   ],
   "newFileLocation": "folder",
-  "newFileFolderPath": "_drafts",
+  "newFileFolderPath": "_notes/private",
   "useMarkdownLinks": true,
   "newLinkFormat": "relative",
-  "attachmentFolderPath": "./数字花园搭建：Obsidian+Hexo+Github",
-  "alwaysUpdateLinks": true
+  "attachmentFolderPath": "./",
+  "alwaysUpdateLinks": true,
+  "readableLineLength": true,
+  "showLineNumber": false,
+  "showInlineTitle": false,
+  "defaultViewMode": "source",
+  "livePreview": true
 }

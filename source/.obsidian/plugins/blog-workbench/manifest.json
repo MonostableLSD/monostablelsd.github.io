@@ -1,0 +1,9 @@
+{
+  "id": "blog-workbench",
+  "name": "博客写作助手",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "为这个笔记本新建笔记、管理博客草稿、检查配图和预览文章。",
+  "author": "Aemaeth0",
+  "isDesktopOnly": true
+}

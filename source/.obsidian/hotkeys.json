@@ -1,4 +1,9 @@
 {
+  "blog-workbench:new-private-note": [{ "modifiers": ["Mod", "Alt"], "key": "N" }],
+  "blog-workbench:new-blog-draft": [{ "modifiers": ["Mod", "Alt"], "key": "B" }],
+  "blog-workbench:check-note": [{ "modifiers": ["Mod", "Alt"], "key": "C" }],
+  "blog-workbench:preview-note": [{ "modifiers": ["Mod", "Alt"], "key": "P" }],
+  "templater-obsidian:insert-templater": [{ "modifiers": ["Mod", "Alt"], "key": "T" }],
   "outline:open": [
     {
       "modifiers": [
