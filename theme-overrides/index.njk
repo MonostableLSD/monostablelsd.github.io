@@ -27,7 +27,7 @@
     </section>
     <aside class="topic-panel" aria-labelledby="topic-title">
       <div class="section-heading"><h2 id="topic-title">沿着专题探索</h2></div>
-      {% set topics = [{name: '嵌入式软件', detail: '从裸机调度到芯片软件', no: '01'}, {name: '量产测试', detail: '从设计走向可交付的芯片', no: '02'}, {name: 'Linux 与工具链', detail: '环境、编译与调试现场', no: '03'}, {name: '数字花园', detail: '写作、记录与知识整理', no: '04'}] %}
+      {% set topics = site.data.topics %}
       {% for topic in topics %}<a class="topic-link" href="{{ url_for(reading_topic_path(topic.name)) }}"><span class="topic-no">{{ topic.no }}</span><span><strong>{{ topic.name }}</strong><small>{{ topic.detail }}</small></span><span aria-hidden="true">↗</span></a>{% endfor %}
       <div class="notebook-note"><span class="eyebrow">STAY SIMPLE & STAY NAIVE</span><p>实践是理解的开始。<br>笔记是下一次出发的路标。</p><a href="{{ url_for('/about/') }}">关于这个笔记本 →</a></div>
     </aside>

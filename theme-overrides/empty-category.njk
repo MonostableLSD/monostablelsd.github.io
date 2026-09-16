@@ -1,0 +1,16 @@
+{% extends '_layout.njk' %}
+{% block title %}{{ page.category }} | {{ title }}{% endblock %}
+{% block class %}category posts-collapse{% endblock %}
+{% block content %}
+  <div class="post-block">
+    <div class="post-content">
+      <div class="collection-title"><h1 class="collection-header">{{ page.category }} <small>分类</small></h1></div>
+      <div class="post-body">
+        <p>{{ page.description }}</p>
+        <p>这个专题还没有公开文章。</p>
+        <p><a href="{{ url_for('/categories/') }}">浏览其他专题 →</a></p>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+{% block sidebar %}{% endblock %}

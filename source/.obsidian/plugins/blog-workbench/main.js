@@ -3,7 +3,6 @@ const { Plugin, Modal, Setting, Notice, MarkdownView, PluginSettingTab, normaliz
 const path = require('node:path');
 const { execFile, spawn } = require('node:child_process');
 const { randomBytes } = require('node:crypto');
-const categories = ['嵌入式软件', '量产测试', 'Linux 与工具链', '数字花园'];
 function timestamp() {
   const d = new Date(), pad = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
@@ -19,7 +18,7 @@ class ResultModal extends Modal {
   }
 }
 class NewNoteModal extends Modal {
-  constructor(plugin, blog) { super(plugin.app); this.plugin = plugin; this.blog = blog; this.noteTitle = ''; this.category = categories[0]; }
+  constructor(plugin, blog, categories = []) { super(plugin.app); this.plugin = plugin; this.blog = blog; this.noteTitle = ''; this.categories = categories; this.category = categories[0] || ''; }
   onOpen() {
     this.titleEl.setText(this.blog ? '新建博客草稿' : '开始一条随手记');
     new Setting(this.contentEl).setName('标题').addText(input => {
@@ -28,7 +27,7 @@ class NewNoteModal extends Modal {
       input.inputEl.addEventListener('keydown', event => { if (event.key === 'Enter') this.create(); });
     });
     if (this.blog) new Setting(this.contentEl).setName('专题').addDropdown(select => {
-      categories.forEach(category => select.addOption(category, category));
+      this.categories.forEach(category => select.addOption(category, category));
       select.onChange(value => this.category = value);
     });
     this.contentEl.createEl('p', { text: this.blog ? '草稿保存在 _drafts/；填好摘要后可检查并设为可发布文章。' : '随手记保存在 _notes/private/，已排除在 Git 提交和网站构建之外。', cls: 'setting-item-description' });
@@ -62,7 +61,10 @@ module.exports = class BlogWorkbench extends Plugin {
     this.addSettingTab(new WorkbenchSettings(this.app, this));
     this.addRibbonIcon('notebook-pen', '新建随手记', () => new NewNoteModal(this, false).open());
     this.addCommand({ id: 'new-private-note', name: '新建随手记', callback: () => new NewNoteModal(this, false).open() });
-    this.addCommand({ id: 'new-blog-draft', name: '新建博客草稿', callback: () => new NewNoteModal(this, true).open() });
+    this.addCommand({ id: 'new-blog-draft', name: '新建博客草稿', callback: () => this.action(async () => {
+      const topics = JSON.parse(await this.app.vault.adapter.read('_data/topics.json'));
+      new NewNoteModal(this, true, topics.map(topic => topic.name)).open();
+    }) });
     this.addCommand({ id: 'check-note', name: '检查当前文章与配图', callback: () => this.action(() => this.check()) });
     this.addCommand({ id: 'preview-note', name: '预览当前文章（含草稿）', callback: () => this.action(() => this.preview()) });
     this.addCommand({ id: 'prepare-publish', name: '检查并设为可发布文章', callback: () => this.action(() => this.prepare()) });

@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { checkNotes } = require('../lib/content');
 const { renderPost } = require('../lib/render-post');
+const topics = require('../source/_data/topics.json');
 
 hexo.extend.filter.register('before_generate', function () {
   const result = checkNotes(this.base_dir);
@@ -10,11 +11,22 @@ hexo.extend.filter.register('before_generate', function () {
   const overrides = {
     'index.njk': 'index.njk',
     '_partials/header/brand.njk': 'header-compat.njk',
-    '_partials/footer.njk': 'footer.njk'
+    '_partials/footer.njk': 'footer.njk',
+    'reading-empty-category.njk': 'empty-category.njk'
   };
   for (const [view, file] of Object.entries(overrides)) {
     this.theme.setView(view, fs.readFileSync(path.join(this.base_dir, 'theme-overrides', file), 'utf8'));
   }
+});
+
+// Hexo generates populated categories; keep planned topics reachable before their first post.
+hexo.extend.generator.register('reading_empty_categories', function (locals) {
+  const populated = new Set(locals.categories.toArray().filter(category => category.length).map(category => category.name));
+  return topics.filter(topic => !populated.has(topic.name)).map(topic => ({
+    path: `${topic.path}index.html`,
+    layout: 'reading-empty-category',
+    data: { category: topic.name, description: topic.intro || topic.detail }
+  }));
 });
 
 hexo.extend.filter.register('after_post_render', function (data) {
@@ -33,7 +45,7 @@ hexo.extend.helper.register('reading_minutes', function (post) {
 
 hexo.extend.helper.register('reading_year', () => new Date().getFullYear());
 hexo.extend.helper.register('reading_topic_path', function (name) {
-  return this.site.categories.toArray().find(item => item.name === name)?.path || 'categories/';
+  return this.site.categories.toArray().find(item => item.name === name)?.path || topics.find(topic => topic.name === name)?.path || 'categories/';
 });
 
 hexo.extend.helper.register('reading_related', function (post) {
